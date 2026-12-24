@@ -9,7 +9,7 @@ Vue 3, Vite и JavaScript. В корне находится сборка GitHub 
 ```sh
 cd _source
 mkdir -p public
-cp ../*.webp ../icon.svg ../m.woff2 ../OFL.txt public/
+cp ../*.webp ../*.jpg ../icon.svg ../m.woff2 ../OFL.txt public/
 npm install
 npm run dev
 ```
