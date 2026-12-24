@@ -1,0 +1,42 @@
+:root {
+  --ink: #1b2036;
+  --bg: #f7f8fc;
+  --accent: #674be7;
+  --hover: #5034ce;
+  --line: #e6e7ef;
+  --muted: #666d82;
+}
+.wrap {
+  width: min(92%, 1330px);
+  margin: auto;
+}
+nav button {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 10px 15px;
+  border-radius: 10px;
+  gap: 8px;
+}
+nav button[aria-pressed="true"] {
+  background: #eeeaff;
+  color: var(--accent);
+}
+@media (max-width: 760px) {
+  header .wrap {
+    flex-wrap: wrap;
+    padding: 14px 0;
+    gap: 14px;
+  }
+  nav {
+    width: 100%;
+    order: 3;
+    justify-content: space-between;
+    gap: 0 !important;
+  }
+  nav button {
+    padding: 9px 7px;
+    font-size: 13px;
+    gap: 5px;
+  }
+}

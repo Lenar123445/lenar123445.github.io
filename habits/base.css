@@ -1,0 +1,213 @@
+@font-face {
+  font-family: Manrope;
+  src: url(m.woff2);
+  font-weight: 200 800;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    550 15px Manrope,
+    Arial,
+    sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  white-space: nowrap;
+  transition: background 0.16s;
+}
+button:hover {
+  background: #82879619;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+svg {
+  width: 19px;
+  height: 19px;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.flex,
+button,
+.brand,
+header .wrap,
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header .wrap,
+.heading {
+  justify-content: space-between;
+}
+header {
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+header .wrap {
+  min-height: 76px;
+}
+.brand {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+.brand svg {
+  height: 34px;
+  width: 34px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(28px, 3vw, 39px);
+  letter-spacing: -0.055em;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.primary,
+.secondary {
+  padding: 0 18px;
+  font-size: 14px;
+  font-weight: 750;
+  border-radius: 12px;
+  min-height: 45px;
+  justify-content: center;
+}
+.primary {
+  background: var(--accent);
+  color: white;
+}
+.primary:hover {
+  background: var(--hover);
+}
+.secondary {
+  background: white;
+  border: 1px solid var(--line);
+}
+.secondary:hover {
+  background: var(--bg);
+}
+.icon {
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  color: var(--muted);
+}
+.icon:hover {
+  color: var(--ink);
+}
+dialog {
+  background: white;
+  color: inherit;
+  border: none;
+  border-radius: 22px;
+  width: min(92%, 460px);
+  padding: 26px;
+  box-shadow: 0 24px 80px #17243330;
+}
+dialog::backdrop {
+  background: #17203566;
+  backdrop-filter: blur(4px);
+}
+form {
+  display: grid;
+  gap: 16px;
+}
+form label {
+  font-size: 13px;
+  font-weight: 750;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #d5dadf;
+  background: white;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+}
+textarea {
+  resize: vertical;
+}
+form .flex > * {
+  flex: 1;
+}
+form .flex:last-child {
+  margin-top: 5px;
+}
+.danger {
+  color: #b33946;
+}
+.danger.primary,
+.danger.primary:hover {
+  background: #b33946;
+  color: white;
+}
+.empty {
+  text-align: center;
+  padding: 35px 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+[hidden] {
+  display: none !important;
+}
+#note {
+  position: fixed;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: white;
+  border-radius: 14px;
+  padding: 12px 20px;
+  width: max-content;
+  max-width: 90%;
+  z-index: 5;
+}
+@media (max-width: 600px) {
+  header .wrap {
+    min-height: 65px;
+  }
+  .primary,
+  .secondary {
+    padding: 0 12px;
+    min-height: 42px;
+    font-size: 13px;
+    gap: 6px;
+  }
+  .brand {
+    font-size: 21px;
+  }
+  dialog {
+    padding: 18px;
+  }
+}

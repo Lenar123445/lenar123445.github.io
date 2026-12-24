@@ -1,0 +1,270 @@
+main.wrap {
+  padding: 42px 0 70px;
+}
+main > .heading {
+  margin-bottom: 30px;
+}
+#subtitle {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 9px;
+}
+.tools label {
+  border: 1px solid #dee1eb;
+  border-radius: 11px;
+  color: var(--muted);
+  background: white;
+  padding-left: 13px;
+  gap: 3px;
+}
+.tools input,
+.tools select {
+  font-size: 14px;
+  width: 185px;
+  border: none;
+  background: none;
+  padding: 11px 6px;
+}
+.tools select {
+  width: auto;
+  color: var(--ink);
+  font-weight: 650;
+  margin-right: 8px;
+  cursor: pointer;
+}
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+.column {
+  background: #edeff6;
+  border-radius: 20px;
+  padding: 14px;
+  min-width: 0;
+  border: 2px solid transparent;
+}
+.column.over {
+  border-color: var(--accent);
+  background: #eeeafe;
+}
+.column h2 {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.column > .heading {
+  margin: 0 2px 12px;
+}
+.column h2 svg {
+  color: #787f96;
+  stroke-width: 2.6;
+}
+.column:nth-child(2) h2 svg {
+  color: #7351ef;
+}
+.column:nth-child(3) h2 svg {
+  color: #139f74;
+}
+.count {
+  font-size: 13px;
+  line-height: 23px;
+  min-width: 24px;
+  text-align: center;
+  border-radius: 8px;
+  background: #dfe2ed;
+  color: #525971;
+}
+.tasks {
+  display: grid;
+  gap: 13px;
+  min-height: 44px;
+}
+.task {
+  padding: 18px;
+  border: 1px solid #e4e6ef;
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 2px 3px #15133a07;
+  cursor: grab;
+  min-width: 0;
+  transition: box-shadow 0.2s;
+}
+.task:hover {
+  box-shadow: 0 5px 16px #2c315010;
+}
+.task.dragging {
+  opacity: 0.42;
+}
+.task .icon {
+  margin: -6px -4px -6px 0;
+}
+.cover {
+  display: block;
+  width: 100%;
+  height: clamp(100px, 9vw, 146px);
+  border-radius: 10px;
+  object-fit: cover;
+  margin-bottom: 16px;
+}
+.tag {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  font-weight: 750;
+  color: #7041cb;
+  background: #f0e9ff;
+}
+.t1 {
+  color: #2463b6;
+  background: #e4f0ff;
+}
+.t2 {
+  color: #a34817;
+  background: #ffeddb;
+}
+.t3 {
+  color: #087356;
+  background: #def6ec;
+}
+.t4 {
+  color: #666;
+  background: #eee;
+}
+.task h3 {
+  margin: 13px 0 6px;
+  font-size: 17px;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+.task p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.meta {
+  border-top: 1px solid #eeeef4;
+  margin-top: 16px;
+  padding-top: 13px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+.meta .flex {
+  gap: 6px;
+}
+.meta svg {
+  width: 16px;
+  height: 16px;
+}
+.meta .priority svg {
+  fill: currentColor;
+}
+.meta .priority {
+  margin-left: auto;
+}
+.add {
+  justify-content: center;
+  padding: 13px 0 3px;
+  color: var(--muted);
+  font-size: 14px;
+  width: 100%;
+  border-radius: 10px;
+}
+.add:hover {
+  color: var(--accent);
+  background: none;
+}
+.board:not(.board-mode) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.board:not(.board-mode) .cover {
+  display: none;
+}
+#clear {
+  margin-top: 20px;
+}
+@media (min-width: 950px) {
+  .list-mode .task,
+  .trash-mode .task {
+    display: grid;
+    grid-template-columns: 140px 1fr 240px;
+    gap: 6px 24px;
+    align-items: center;
+  }
+  .board:not(.board-mode) .task p {
+    grid-column: 2;
+  }
+  .board:not(.board-mode) .meta {
+    grid-column: 3;
+    grid-row: 1;
+    margin: 0;
+    padding: 0;
+    border: none;
+  }
+  .board:not(.board-mode) .task h3 {
+    margin: 0;
+  }
+}
+@media (max-width: 980px) {
+  .board {
+    gap: 10px;
+  }
+  .column {
+    padding: 8px;
+  }
+  .task {
+    padding: 13px;
+  }
+  .wrap {
+    width: 94%;
+  }
+}
+@media (max-width: 760px) {
+  main.wrap {
+    padding: 25px 0;
+  }
+  .board {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .wrap {
+    width: 92%;
+  }
+  main > .heading {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 20px;
+  }
+  .tools label:first-child {
+    min-width: 0;
+    flex: 1;
+  }
+  .tools input {
+    width: 100%;
+  }
+  .tools label {
+    padding-left: 9px;
+  }
+  .tools select {
+    max-width: 115px;
+  }
+  .column {
+    padding: 12px;
+  }
+  .task {
+    padding: 16px;
+  }
+  .cover {
+    height: 135px;
+  }
+}

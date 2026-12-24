@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ритм — трекер привычек</title>
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="habits.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="brand">
+          <svg viewBox="0 0 36 36" fill="#287656">
+            <path
+              d="M17 33C0 33 0 18 0 15Q17 15 17 33M19 33Q19 15 36 15Q36 33 19 33M18 1Q30 11 18 22Q6 11 18 1"
+            /></svg
+          >Ритм
+        </div>
+        <button class="primary" data-icon="plus" id="new">
+          Новая привычка
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="heading">
+        <h1>Мои привычки</h1>
+        <button id="today" data-icon="calendar-days">Сегодня</button>
+      </div>
+      <section class="hero">
+        <p id="date"></p>
+        <h2 id="score"></h2>
+        <div class="track"><div></div></div>
+        <p id="percent"></p>
+      </section>
+      <div class="week flex">
+        <button
+          class="icon"
+          aria-label="Предыдущая неделя"
+          id="prev"
+          data-icon="chevron-left"
+        ></button>
+        <div id="days"></div>
+        <button
+          class="icon"
+          aria-label="Следующая неделя"
+          id="next"
+          data-icon="chevron-right"
+        ></button>
+      </div>
+      <nav id="status-filter" class="flex">
+        <button data-filter="all">Все</button
+        ><button data-filter="active">Активные</button
+        ><button data-filter="completed">Выполненные</button>
+      </nav>
+      <section id="habit-list"></section>
+    </main>
+    <dialog id="editor" aria-labelledby="modal-title">
+      <form id="habit-form">
+        <div class="heading">
+          <h2 id="modal-title"></h2>
+          <button
+            class="icon"
+            type="button"
+            aria-label="Закрыть"
+            data-close
+            data-icon="x"
+          ></button>
+        </div>
+        <label
+          >Название<input
+            id="habit-name"
+            maxlength="70"
+            required
+            autofocus
+            pattern=".*\S.*"
+            placeholder="Например, зарядка"
+        /></label>
+        <label
+          >Описание<input
+            id="habit-description"
+            maxlength="180"
+            placeholder="10 минут по утрам"
+        /></label>
+        <div id="icons"></div>
+        <label
+          >Статус на выбранный день<select id="habit-status">
+            <option value="active">Активна</option>
+            <option value="completed">Выполнена</option>
+          </select></label
+        >
+        <div class="flex">
+          <button type="button" id="delete" class="danger secondary">
+            Удалить</button
+          ><button class="primary">Сохранить</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="confirm">
+      <form method="dialog">
+        <h2>Удалить привычку?</h2>
+        <p>Удалятся и все отметки за прошлые дни.</p>
+        <div class="flex">
+          <button class="secondary" value="cancel">Отмена</button
+          ><button value="delete" class="danger primary">Удалить</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="note" role="status" hidden></div>
+    <script src="ui.js"></script>
+    <script type="module" src="src/habits.js"></script>
+  </body>
+</html>

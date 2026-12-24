@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Планер — доска задач</title>
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="header.css" />
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="brand">
+          <svg viewBox="0 0 34 34" fill="#7055eb">
+            <rect width="34" height="34" rx="10" />
+            <path
+              d="M9 10v14m8-14v8m8-8v11"
+              stroke="white"
+              stroke-width="4"
+              stroke-linecap="round"
+            /></svg
+          >Планер
+        </div>
+        <nav class="flex">
+          <button data-view="board" data-icon="columns-3">Доска</button
+          ><button data-view="list" data-icon="list">Список</button
+          ><button data-view="trash" data-icon="trash-2">Корзина</button>
+        </nav>
+        <button class="primary" data-icon="plus" id="new">Новая задача</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="heading">
+        <div>
+          <h1>Мои задачи</h1>
+          <p id="subtitle"></p>
+        </div>
+        <div class="tools flex">
+          <label class="flex" data-icon="search"
+            ><input
+              type="search"
+              placeholder="Поиск задач"
+              aria-label="Поиск задач" /></label
+          ><label class="flex" data-icon="sliders-horizontal"
+            ><select aria-label="Фильтр по категории" id="category"></select
+          ></label>
+        </div>
+      </div>
+      <div class="board"></div>
+      <button id="clear" class="secondary danger" data-icon="trash-2" hidden>
+        Очистить корзину
+      </button>
+    </main>
+    <dialog id="editor" aria-labelledby="modal-title">
+      <form>
+        <div class="heading">
+          <h2 id="modal-title"></h2>
+          <button
+            class="icon"
+            data-icon="x"
+            type="button"
+            data-close
+            aria-label="Закрыть"
+          ></button>
+        </div>
+        <label
+          >Название<input
+            name="title"
+            placeholder="Что нужно сделать?"
+            maxlength="100"
+            required
+            pattern=".*\S.*"
+            autofocus
+        /></label>
+        <label
+          >Описание<textarea
+            name="details"
+            maxlength="400"
+            rows="3"
+            placeholder="Необязательно"
+          ></textarea>
+        </label>
+        <div class="flex">
+          <label>Категория<select name="tag"></select></label
+          ><label
+            >Приоритет<select name="priority">
+              <option>Высокий</option>
+              <option selected>Средний</option>
+              <option>Низкий</option>
+            </select></label
+          >
+        </div>
+        <div class="flex">
+          <label>Статус<select name="stage"></select></label
+          ><label>Срок<input type="date" name="due" /></label>
+        </div>
+        <div class="flex">
+          <button class="secondary danger" id="remove" type="button"></button
+          ><button class="primary">Сохранить</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="confirm">
+      <form method="dialog">
+        <h2>Очистить корзину?</h2>
+        <p>
+          Все задачи в корзине будут удалены без возможности восстановления.
+        </p>
+        <div class="flex">
+          <button value="cancel" class="secondary">Отмена</button
+          ><button class="primary danger" value="empty">Удалить всё</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="note" role="status" hidden></div>
+    <script src="ui.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

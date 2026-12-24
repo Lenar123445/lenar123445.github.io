@@ -89,3 +89,4 @@ nav.open{display:flex;flex-direction:column}
 }
 @media(max-width:365px){.btn{font-size:12px;padding:0 10px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+.demo{display:inline-block;background:var(--accent);color:white;padding:11px 17px;border-radius:11px;margin-right:18px;font-size:14px;font-weight:750}.demo:hover{color:white;background:#203fe0}

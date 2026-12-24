@@ -1,0 +1,260 @@
+:root {
+  --accent: #20684d;
+  --ink: #172e28;
+  --bg: #f7f9f5;
+  --line: #e1e8df;
+  --hover: #124733;
+  --muted: #617269;
+}
+.wrap {
+  width: min(92%, 980px);
+  margin: auto;
+}
+header .wrap {
+  min-height: 72px;
+}
+.brand {
+  font-size: 26px;
+}
+main.wrap {
+  padding: 32px 0 60px;
+}
+#today {
+  color: var(--accent);
+  font-weight: 750;
+  padding: 9px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.hero {
+  margin: 23px 0 18px;
+  padding: 27px 36px;
+  background: #dceee0 url(hills.svg) right center/auto 100% no-repeat;
+  border-radius: 25px;
+  position: relative;
+  color: #164b37;
+}
+.hero p {
+  font-size: 14px;
+  font-weight: 650;
+}
+.hero h2 {
+  margin: 6px 0 17px;
+  font-size: 31px;
+  letter-spacing: -0.05em;
+}
+.track {
+  width: 36%;
+  height: 9px;
+  background: #fffb;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+.track div {
+  height: 100%;
+  background: #297657;
+  border-radius: inherit;
+  transition: width 0.25s;
+}
+.week,
+#habit-list {
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: white;
+  box-shadow: 0 3px 7px #122c1003;
+}
+.week {
+  padding: 11px 16px;
+  justify-content: space-between;
+}
+#days {
+  display: flex;
+  justify-content: space-around;
+  flex: 1;
+}
+#days button {
+  flex-direction: column;
+  gap: 3px;
+  font-size: 13px;
+  font-weight: 650;
+  width: 66px;
+  padding: 7px 0;
+  border-radius: 14px;
+  color: var(--muted);
+}
+#days b {
+  font-size: 18px;
+  color: var(--ink);
+}
+#days button[aria-pressed="true"] {
+  background: var(--accent);
+  color: white;
+}
+#days button[aria-pressed="true"] b {
+  color: white;
+}
+#days button[aria-current="date"]:not([aria-pressed="true"]) {
+  background: #e2f2e7;
+}
+#status-filter {
+  margin: 22px 0 14px;
+  gap: 4px;
+}
+#status-filter button {
+  font-weight: 700;
+  color: var(--muted);
+  font-size: 14px;
+  border-radius: 22px;
+  padding: 9px 17px;
+}
+#status-filter [aria-pressed="true"] {
+  color: var(--accent);
+  background: #dcefe1;
+}
+.habit-item {
+  padding: 16px 21px;
+  gap: 16px;
+}
+.habit-item + .habit-item {
+  border-top: 1px solid var(--line);
+}
+.details {
+  flex: 1;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.details h3 {
+  font-size: 17px;
+  letter-spacing: -0.025em;
+}
+.details p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 3px;
+}
+.symbol {
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.symbol svg {
+  width: 23px;
+  height: 23px;
+}
+.toggle {
+  border-radius: 50%;
+  border: 2px solid #cbd9ce;
+  width: 32px;
+  height: 32px;
+  justify-content: center;
+  flex: none;
+}
+.toggle:hover {
+  border-color: var(--accent);
+}
+.toggle[aria-pressed="true"] {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+.toggle svg {
+  stroke-width: 3;
+}
+#icons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#icons button {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+}
+#icons [aria-pressed="true"] {
+  outline: 2px solid var(--accent);
+}
+@media (max-width: 850px) {
+  .hero {
+    background-size: 80% 100%;
+  }
+  .hero h2 {
+    font-size: 25px;
+  }
+}
+@media (max-width: 620px) {
+  main.wrap {
+    padding-top: 23px;
+  }
+  .hero {
+    padding: 20px;
+    background-size: auto 78%;
+    background-position: 66% bottom;
+    background-image:
+      linear-gradient(90deg, #dceee0 8%, transparent 70%), url(hills.svg);
+    background-position:
+      left bottom,
+      56% bottom;
+    background-size:
+      100% 100%,
+      auto 100%;
+  }
+  .hero h2 {
+    font-size: 23px;
+  }
+  .hero p {
+    font-size: 12px;
+  }
+  .track {
+    width: 48%;
+  }
+  .week {
+    gap: 0;
+    padding: 8px 2px;
+  }
+  .week .icon {
+    width: 25px;
+  }
+  .week #days button {
+    width: 13%;
+    font-size: 11px;
+    border-radius: 10px;
+  }
+  .week #days b {
+    font-size: 15px;
+  }
+  #status-filter button {
+    padding: 8px 11px;
+    font-size: 13px;
+  }
+  .habit-item {
+    gap: 9px;
+    padding: 14px 10px;
+  }
+  .symbol {
+    width: 38px;
+    height: 38px;
+    border-radius: 13px;
+  }
+  .details h3 {
+    font-size: 15px;
+  }
+  .details p {
+    font-size: 12px;
+  }
+  #today {
+    padding: 4px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  h1 {
+    font-size: 24px;
+  }
+  .toggle {
+    width: 29px;
+    height: 29px;
+  }
+}
